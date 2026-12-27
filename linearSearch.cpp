@@ -1,15 +1,6 @@
 #include <iostream>
 using namespace std;
 
-int createArray(int arr[], int size){
-    int ele;
-    for(int i = 0; i<size; i++){
-        cout << "Enter element " << i+1 << ": ";
-        cin >> ele;
-        arr[i] = ele;
-    }
-}
-
 bool search(int arr[], int size, int key){
     for(int i = 0; i<size; i++){
         if(arr[i] == key){
@@ -20,18 +11,12 @@ bool search(int arr[], int size, int key){
 }
 
 int main(){
-    int n, key;
-    cout << "Enter number of elements: ";
-    cin >> n;
-    int arr[n];
-    createArray(arr, n);
-    cout << "Enter key to search: ";
+    int arr[6] = {5, 7, 18, 77, 106, 183};
+    int key;
+    cout << "Enter element you want to search: ";
     cin >> key;
-    bool found = search(arr, n, key);
-    if(found){
-        cout << "Element found!" << endl;
-    }
-    else{
-        cout << "Element Not Found!" << endl;
-    }
+    if(search(arr, 6, key) == 1)
+        cout << "Element " << key << " is present!" << endl;
+    else
+        cout << "Element " << key << "is not present!" << endl;
 }
